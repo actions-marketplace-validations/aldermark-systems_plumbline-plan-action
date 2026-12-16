@@ -1,0 +1,52 @@
+# Copyright 2026 StoatWorks Software Inc. All rights reserved.
+name: Plumbline OpenTofu plan comment
+description: Post an OpenTofu plan on the pull request as one comment that updates on every push, with destroys called out.
+author: StoatWorks Software Inc.
+branding:
+  icon: layers
+  color: blue
+inputs:
+  plan-json:
+    description: A file with the output of `tofu show -json <planfile>`. Required unless a Plumbline stack is connected.
+    default: ""
+  plan-text:
+    description: A file with the output of `tofu show -no-color <planfile>`, shown in a collapsed section. Leave empty to post only the summary.
+    default: ""
+  name:
+    description: The stack or directory name. Each name keeps its own comment.
+    default: ""
+  comment:
+    description: Comment on the pull request (true or false). The job summary always gets the plan.
+    default: "true"
+  github-token:
+    description: Token for the comment. The job needs pull-requests write permission.
+    default: ${{ github.token }}
+  endpoint:
+    description: The Aldermark server, for a connected Plumbline stack.
+    default: https://app.aldermark.systems
+  aldermark-token:
+    description: An Aldermark API token (amk_...) to link the Plumbline run for this commit.
+    default: ""
+  project-id:
+    description: With aldermark-token, the Plumbline project.
+    default: ""
+  org-id:
+    description: With aldermark-token, the project's organization, for links.
+    default: ""
+  stack-id:
+    description: With aldermark-token, the Plumbline stack.
+    default: ""
+outputs:
+  add:
+    description: Resources to add.
+  change:
+    description: Resources to change in place.
+  destroy:
+    description: Resources to destroy.
+  has-changes:
+    description: true when the plan changes anything.
+  run-url:
+    description: The Plumbline run for this commit, when a stack is connected.
+runs:
+  using: node24
+  main: index.js
